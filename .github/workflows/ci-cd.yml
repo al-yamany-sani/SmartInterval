@@ -1,0 +1,48 @@
+name: SmartInterval CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print Author Information
+        run: |
+          echo "============================================="
+          echo "Author: Al-Yamani Sani Mohammed"
+          echo "Group: KV-41"
+          echo "Project: SmartInterval"
+          echo "============================================="
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Build and Test Application
+        run: |
+          echo "Building SmartInterval application"
+          python -m py_compile main.py
+          echo "Build finished successfully"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Release v1.0.0 - SmartInterval
+          body: |
+            Automated Release created by GitHub Actions CI/CD Pipeline.
+            Author: Al-Yamani S. M. (Group KV-41)
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
